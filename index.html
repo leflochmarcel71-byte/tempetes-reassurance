@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tempêtes et réassurance</title>
+    <meta name="description" content="Un mini-modèle de catastrophe : tempêtes simulées sur une côte inventée et prix d'une couche de réassurance." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css" />
+    <style>
+      body { margin: 0; background: #fbf6ec; color: #3b2a1e; font-family: sans-serif; }
+      .attente { max-width: 32rem; margin: 20vh auto 0; padding: 0 1.5rem; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="attente">
+        <h1>Tempêtes et réassurance</h1>
+        <p>Chargement de Python dans votre navigateur. La première fois, cela peut prendre une minute.</p>
+        <noscript>Cette page a besoin de JavaScript.</noscript>
+      </div>
+    </div>
+    <!-- stlite fait tourner app.py dans le navigateur : aucun serveur Python. -->
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+      const fichiers = ["app.py", "catastrophes.py", ".streamlit/config.toml"];
+      mount(
+        {
+          requirements: ["matplotlib"],
+          entrypoint: "app.py",
+          files: Object.fromEntries(fichiers.map((f) => [f, { url: new URL("/" + f, location.origin).href }])),
+        },
+        document.getElementById("root"),
+      );
+    </script>
+  </body>
+</html>
