@@ -22,7 +22,9 @@
     <!-- stlite fait tourner app.py dans le navigateur : aucun serveur Python. -->
     <script type="module">
       import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
-      const fichiers = ["app.py", "catastrophes.py", ".streamlit/config.toml"];
+      const fichiers = [
+        "app.py", "page_jeu.py", "affichage.py", "catastrophes.py", "jeu.py", ".streamlit/config.toml",
+      ];
       mount(
         {
           requirements: ["matplotlib"],

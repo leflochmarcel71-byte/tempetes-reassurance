@@ -17,6 +17,8 @@ couche de réassurance.
 - Lire la courbe « une année sur N », la prime et le pourcentage d'années où la couche
   est touchée.
 - Relancer avec un autre tirage, pour voir bouger l'estimation « une année sur 200 ».
+- Jouer à « L'assureur, c'est toi » : diriger une compagnie pendant trente ans, fixer son
+  prix, choisir sa réassurance et tenir face à trois concurrents.
 - Lire une page qui explique le modèle et liste ses simplifications.
 
 ## Le lancer
@@ -36,10 +38,28 @@ Lancer les tests : `.venv\Scripts\python -m pytest -v`
 ## Les fichiers
 
 - `catastrophes.py` : les calculs (se lance aussi seul, dans le terminal)
+- `jeu.py` : les règles du jeu, sans affichage
 - `app.py` : l'interface Streamlit
+- `page_jeu.py` : la page « Jouer »
+- `affichage.py` : les couleurs et le format des nombres
 - `index.html`, `vercel.json` : la version en ligne ; [stlite](https://github.com/whitphx/stlite) fait
   tourner la même appli dans le navigateur, sans serveur Python
-- `test_catastrophes.py`, `test_app.py` : les tests
+- `test_catastrophes.py`, `test_app.py`, `test_jeu.py`, `test_page_jeu.py` : les tests
+
+## L'équilibrage du jeu
+
+`python test_jeu.py` joue 500 parties avec quatre stratégies, toujours face aux mêmes tempêtes.
+« Gagner » veut dire finir avec le plus gros capital.
+
+| Stratégie | Victoires | Faillites | Faillites de l'Imprudent |
+|---|---|---|---|
+| Toujours le moins cher | 18 % | 72 % | 69 % |
+| Toujours le plus cher | 36 % | 11 % | 76 % |
+| Prudent réassuré | 41 % | 11 % | 75 % |
+| Moyen sans réassurance | 30 % | 46 % | 74 % |
+
+Le jeu utilise 2 tempêtes par an en moyenne, au lieu de 0,8 dans la simulation. Ses
+compagnies et ses prix sont inventés eux aussi.
 
 ## Limites
 
@@ -66,6 +86,8 @@ reinsurance layer. The app itself is in French.
 - Read the "one year in N" loss curve, the premium and the share of years in which the
   layer is hit.
 - Run it again with another random draw, to see the "one year in 200" estimate move.
+- Play "L'assureur, c'est toi" (*You are the insurer*): run a company for thirty years, set
+  your price, choose your reinsurance and hold out against three competitors.
 - Read a page that explains the model and lists its simplifications.
 
 ## Run it
@@ -85,10 +107,16 @@ Run the tests: `.venv\Scripts\python -m pytest -v`
 ## Files
 
 - `catastrophes.py`: the calculations (also runs on its own in the terminal)
+- `jeu.py`: the rules of the game, with no display code
 - `app.py`: the Streamlit interface
+- `page_jeu.py`: the game page
+- `affichage.py`: colours and number format
 - `index.html`, `vercel.json`: the online version; [stlite](https://github.com/whitphx/stlite) runs the
   same app in the browser, with no Python server
-- `test_catastrophes.py`, `test_app.py`: the tests
+- `test_catastrophes.py`, `test_app.py`, `test_jeu.py`, `test_page_jeu.py`: the tests
+
+`python test_jeu.py` plays 500 games with four strategies and prints the balance table. The
+companies and prices in the game are made up too.
 
 ## Limits
 

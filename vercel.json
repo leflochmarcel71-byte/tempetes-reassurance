@@ -1,3 +1,6 @@
 {
-  "redirects": [{ "source": "/page_explication", "destination": "/", "permanent": false }]
+  "redirects": [
+    { "source": "/page_explication", "destination": "/", "permanent": false },
+    { "source": "/page_jeu", "destination": "/", "permanent": false }
+  ]
 }

@@ -5,13 +5,7 @@ import numpy as np
 import streamlit as st
 
 import catastrophes as cat
-
-MILLION = 1_000_000
-CREME, ENCRE, ORANGE, GRILLE = "#fbf6ec", "#3b2a1e", "#c8791e", "#e3d6c0"
-
-
-def en_francais(nombre, decimales=1):
-    return f"{nombre:.{decimales}f}".replace(".", ",")
+from affichage import CREME, ENCRE, GRILLE, MILLION, ORANGE, en_francais
 
 
 # Streamlit relance tout le script à chaque clic : le cache évite de resimuler
@@ -210,5 +204,6 @@ Ce modèle sert à comprendre le principe. Il ne peut pas servir à fixer un vra
 st.set_page_config(page_title="Tempêtes et réassurance")
 st.navigation([
     st.Page(page_simulation, title="Simulation", default=True),
+    st.Page("page_jeu.py", title="Jouer"),
     st.Page(page_explication, title="Comprendre le modèle"),
 ]).run()
